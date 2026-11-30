@@ -33,6 +33,8 @@ import PostForm from "./pages/PostForm";
 import ViewPost from "./pages/ViewPost";
 import Gallery from "./pages/Gallery";
 import GalleryForm from "./pages/GalleryForm";
+import Contacts from "./pages/Contacts";
+import ViewContact from "./pages/ViewContact";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -348,6 +350,26 @@ function App() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <GalleryForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/contacts"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Contacts />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/contacts/:id"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <ViewContact />
                             </MainLayout>
                         </ProtectedRoute>
                     }
