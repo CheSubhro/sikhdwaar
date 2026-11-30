@@ -28,6 +28,9 @@ import ViewGurudwara from "./pages/ViewGurudwara";
 import Gurus from "./pages/Gurus";
 import GuruForm from "./pages/GuruForm";
 import ViewGuru from "./pages/ViewGuru";
+import Posts from "./pages/Posts";
+import PostForm from "./pages/PostForm";
+import ViewPost from "./pages/ViewPost";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -271,6 +274,47 @@ function App() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <GuruForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/posts"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Posts />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/posts/create"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <PostForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/posts/:id/edit"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <PostForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/posts/:id"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <ViewPost />
                             </MainLayout>
                         </ProtectedRoute>
                     }
