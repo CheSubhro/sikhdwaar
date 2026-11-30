@@ -19,6 +19,7 @@ import {
 
 import MainLayout from "./layouts/MainLayout";
 import Login from "./pages/Login";
+import Profile from "./pages/Profile";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -160,6 +161,16 @@ function App() {
                 <Route
                     path="/"
                     element={<Navigate to="/dashboard" replace />}
+                />
+                <Route
+                    path="/profile"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Profile />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
                 />
 
                 <Route

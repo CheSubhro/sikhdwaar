@@ -1,134 +1,157 @@
 
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
-    ActionIcon,
     AppShell,
     Avatar,
+    Badge,
+    Burger,
     Group,
     Menu,
     Text,
-    Burger,
-    Divider,
+    UnstyledButton,
 } from "@mantine/core";
 
 import {
-    IconBell,
     IconChevronDown,
     IconLogout,
-    IconUser,
+    IconUserCircle,
 } from "@tabler/icons-react";
 
-function Navbar({ opened, onToggle, onLogout }) {
+import useAuth from "../../../hooks/useAuth";
+
+function Navbar({ opened, onToggle, toggle, onBurgerClick }) {
+    const navigate = useNavigate();
+    const { user, logout } = useAuth();
+    const [loggingOut, setLoggingOut] = useState(false);
+
+    const handleToggle = onToggle || toggle || onBurgerClick;
+
+    const displayName =
+        user?.fullName || user?.username || "Administrator";
+
+    const initial = displayName.charAt(0).toUpperCase();
+
+    const roleName = user?.role
+        ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
+        : "Admin";
+
+    const handleLogout = async () => {
+        if (loggingOut) return;
+
+        setLoggingOut(true);
+
+        try {
+            await logout();
+        } catch (error) {
+            console.error("Logout failed:", error);
+        } finally {
+            setLoggingOut(false);
+            navigate("/login", { replace: true });
+        }
+    };
+
     return (
-        <AppShell.Header
-            px="lg"
-            style={{
-                backgroundColor: "#ffffff",
-                borderBottom: "1px solid #eaecf0",
-            }}
-        >
+        <AppShell.Header px="md">
             <Group h="100%" justify="space-between">
                 <Group gap="md">
                     <Burger
-                        opened={opened}
-                        onClick={onToggle}
+                        opened={Boolean(opened)}
+                        onClick={handleToggle}
                         hiddenFrom="sm"
                         size="sm"
-                        color="#475467"
                     />
 
-                    <Text
-                        fw={700}
-                        size="lg"
-                        c="dark.8"
-                        style={{ fontFamily: "Geom, sans-serif" }}
-                    >
-                        Admin Dashboard
+                    <Text fw={700} size="lg" c="#1e293b">
+                        SikhDwaar
                     </Text>
+
+                    <Badge
+                        color="brand"
+                        variant="light"
+                        size="sm"
+                        visibleFrom="sm"
+                    >
+                        Admin Panel
+                    </Badge>
                 </Group>
 
-                <Group gap="md">
-                    <ActionIcon
-                        variant="subtle"
-                        color="gray"
-                        size="lg"
-                        radius="md"
-                        aria-label="Notifications"
-                    >
-                        <IconBell size={21} stroke={1.8} />
-                    </ActionIcon>
-
-                    <Divider orientation="vertical" />
-
-                    <Menu
-                        shadow="md"
-                        width={210}
-                        position="bottom-end"
-                        withArrow
-                    >
-                        <Menu.Target>
-                            <Group
-                                gap={8}
-                                style={{ cursor: "pointer" }}
-                            >
+                <Menu
+                    shadow="md"
+                    width={250}
+                    position="bottom-end"
+                    withArrow
+                >
+                    <Menu.Target>
+                        <UnstyledButton>
+                            <Group gap={10}>
                                 <Avatar
+                                    src={user?.avatar || null}
+                                    alt={displayName}
                                     color="brand"
                                     radius="xl"
-                                    size={36}
+                                    size={40}
                                 >
-                                    A
+                                    {initial}
                                 </Avatar>
 
-                                <div>
-                                    <Text
-                                        size="sm"
-                                        fw={700}
-                                        lh={1.3}
-                                    >
-                                        Administrator
+                                <div style={{ display: "none" }}>
+                                    <Text size="sm" fw={600}>
+                                        {displayName}
                                     </Text>
-
-                                    <Text
-                                        size="xs"
-                                        c="dimmed"
-                                    >
-                                        Super Admin
+                                    <Text size="xs" c="dimmed">
+                                        {roleName}
                                     </Text>
                                 </div>
 
+                                <Text
+                                    size="sm"
+                                    fw={600}
+                                    visibleFrom="sm"
+                                >
+                                    {displayName}
+                                </Text>
+
                                 <IconChevronDown
                                     size={15}
-                                    color="#667085"
+                                    color="#64748b"
                                 />
                             </Group>
-                        </Menu.Target>
+                        </UnstyledButton>
+                    </Menu.Target>
 
-                        <Menu.Dropdown>
-                            <Menu.Label>Account</Menu.Label>
+                    <Menu.Dropdown>
+                        <Menu.Label>
+                            <Text size="sm" fw={600} c="dark">
+                                {displayName}
+                            </Text>
+                            <Text size="xs" c="dimmed">
+                                {user?.email || ""}
+                            </Text>
+                        </Menu.Label>
 
-                            <Menu.Item
-                                leftSection={<IconUser size={16} />}
-                                disabled
-                            >
-                                My Profile
-                            </Menu.Item>
+                        <Menu.Divider />
 
-                            {onLogout && (
-                                <>
-                                    <Menu.Divider />
+                        <Menu.Item
+                            leftSection={<IconUserCircle size={17} />}
+                            onClick={() => navigate("/profile")}
+                        >
+                            My Profile
+                        </Menu.Item>
 
-                                    <Menu.Item
-                                        color="red"
-                                        leftSection={<IconLogout size={16} />}
-                                        onClick={onLogout}
-                                    >
-                                        Logout
-                                    </Menu.Item>
-                                </>
-                            )}
-                        </Menu.Dropdown>
-                    </Menu>
-                </Group>
+                        <Menu.Divider />
+
+                        <Menu.Item
+                            color="red"
+                            leftSection={<IconLogout size={17} />}
+                            onClick={handleLogout}
+                            disabled={loggingOut}
+                        >
+                            {loggingOut ? "Signing out..." : "Logout"}
+                        </Menu.Item>
+                    </Menu.Dropdown>
+                </Menu>
             </Group>
         </AppShell.Header>
     );
