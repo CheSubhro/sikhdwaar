@@ -3,12 +3,19 @@
 :root {
     font-family: "Geom", sans-serif;
     font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    text-rendering: auto;
 
     color: #1f2937;
     background: #f8fafc;
+
+    /* Better text rendering */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+
+    /* Typography */
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 * {
@@ -26,6 +33,9 @@ body,
 body {
     min-height: 100vh;
     font-family: "Geom", sans-serif;
+    color: #1f2937;
+    background: #f8fafc;
+    font-weight: 400;
 }
 
 button,
@@ -33,6 +43,16 @@ input,
 textarea,
 select {
     font: inherit;
+}
+
+button {
+    font-weight: 500;
+}
+
+input,
+textarea,
+select {
+    color: #1f2937;
 }
 
 a {
@@ -43,4 +63,27 @@ a {
 img {
     max-width: 100%;
     display: block;
+}
+
+/* Sharper secondary text */
+p,
+small,
+label {
+    color: #475569;
+}
+
+/* Improve readability of muted text */
+.mantine-Text-root[data-dimmed="true"] {
+    color: #64748b !important;
+}
+
+/* Better heading clarity */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #1e293b;
+    font-weight: 600;
 }

@@ -1,9 +1,16 @@
 
 
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import {
+    BrowserRouter,
+    Navigate,
+    Route,
+    Routes,
+    useLocation,
+} from "react-router-dom";
 import { Stack, Text, Title } from "@mantine/core";
 
 import MainLayout from "./layouts/MainLayout";
+import Login from "./pages/Login";
 
 const pageTitles = {
     "/": "Dashboard",
@@ -18,23 +25,13 @@ const pageTitles = {
 };
 
 function CurrentPage() {
-    const { pathname } = useLocation();
-
-    const title =
-        pageTitles[pathname] ||
-        "SikhDwaar Administration";
+    const location = useLocation();
+    const title = pageTitles[location.pathname] || "Dashboard";
 
     return (
         <Stack gap="xs">
-            <Title
-                order={2}
-                fw={700}
-                style={{ fontFamily: "Geom, sans-serif" }}
-            >
-                {title}
-            </Title>
-
-            <Text size="sm" c="dimmed">
+            <Title order={2}>{title}</Title>
+            <Text c="dimmed" size="sm">
                 Manage your SikhDwaar website from here.
             </Text>
         </Stack>
@@ -45,6 +42,13 @@ function App() {
     return (
         <BrowserRouter>
             <Routes>
+                <Route path="/login" element={<Login />} />
+
+                <Route
+                    path="/"
+                    element={<Navigate to="/dashboard" replace />}
+                />
+
                 <Route
                     path="*"
                     element={
