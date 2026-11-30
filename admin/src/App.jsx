@@ -37,6 +37,7 @@ import Contacts from "./pages/Contacts";
 import ViewContact from "./pages/ViewContact";
 import Admins from "./pages/Admins";
 import AdminForm from "./pages/AdminForm";
+import Settings from "./pages/Settings";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -403,6 +404,16 @@ function App() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <AdminForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/settings"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Settings />
                             </MainLayout>
                         </ProtectedRoute>
                     }
