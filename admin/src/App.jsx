@@ -21,6 +21,10 @@ import MainLayout from "./layouts/MainLayout";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import Dashboard from "./pages/Dashboard";
+import Gurudwaras from "./pages/Gurudwaras";
+import GurudwaraForm from "./pages/GurudwaraForm";
+import EditGurudwara from "./pages/EditGurudwara";
+import ViewGurudwara from "./pages/ViewGurudwara";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -180,6 +184,49 @@ function App() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <Dashboard />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/gurudwaras"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Gurudwaras />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/gurudwaras/create"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <GurudwaraForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/gurudwaras/:id/edit"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <EditGurudwara />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/gurudwaras/:id"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <ViewGurudwara />
                             </MainLayout>
                         </ProtectedRoute>
                     }
