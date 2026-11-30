@@ -20,6 +20,7 @@ import {
 import MainLayout from "./layouts/MainLayout";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
+import Dashboard from "./pages/Dashboard";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -168,6 +169,17 @@ function App() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <Profile />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Dashboard />
                             </MainLayout>
                         </ProtectedRoute>
                     }
