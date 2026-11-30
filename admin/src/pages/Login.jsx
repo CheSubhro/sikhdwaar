@@ -1,11 +1,14 @@
 
+
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
+    Alert,
     Anchor,
     Box,
     Button,
-    Checkbox,
     Container,
-    Group,
     Paper,
     PasswordInput,
     Stack,
@@ -14,12 +17,48 @@ import {
     ThemeIcon,
     Title,
 } from "@mantine/core";
-import { IconBook2, IconLock, IconMail } from "@tabler/icons-react";
+
+import {
+    IconBook2,
+    IconLock,
+    IconMail,
+    IconAlertCircle,
+} from "@tabler/icons-react";
+
+import useAuth from "../hooks/useAuth";
 
 function Login() {
-    const handleSubmit = (event) => {
+    const navigate = useNavigate();
+    const { login } = useAuth();
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        // Backend authentication integration will be added in the next step.
+
+        setError("");
+        setLoading(true);
+
+        try {
+            await login({
+                email: email.trim(),
+                password,
+            });
+
+            navigate("/dashboard", { replace: true });
+        } catch (error) {
+            const message =
+                error.response?.data?.message ||
+                error.message ||
+                "Unable to login. Please try again.";
+
+            setError(message);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -50,7 +89,7 @@ function Login() {
                             SikhDwaar
                         </Title>
 
-                        <Text size="sm" c="dimmed" fw={500}>
+                        <Text size="sm" c="dimmed" fw={600}>
                             ADMINISTRATION PORTAL
                         </Text>
                     </Stack>
@@ -68,10 +107,22 @@ function Login() {
                                 <Title order={3} fw={700} c="#1e293b">
                                     Welcome back
                                 </Title>
+
                                 <Text size="sm" c="dimmed">
                                     Sign in to manage your SikhDwaar website.
                                 </Text>
                             </Stack>
+
+                            {error && (
+                                <Alert
+                                    icon={<IconAlertCircle size={18} />}
+                                    color="red"
+                                    variant="light"
+                                    radius="md"
+                                >
+                                    {error}
+                                </Alert>
+                            )}
 
                             <form onSubmit={handleSubmit}>
                                 <Stack gap="md">
@@ -80,37 +131,29 @@ function Login() {
                                         placeholder="admin@example.com"
                                         leftSection={<IconMail size={18} />}
                                         type="email"
+                                        value={email}
+                                        onChange={(event) =>
+                                            setEmail(event.currentTarget.value)
+                                        }
                                         required
                                         size="md"
                                         radius="md"
+                                        autoComplete="username"
                                     />
 
                                     <PasswordInput
                                         label="Password"
                                         placeholder="Enter your password"
                                         leftSection={<IconLock size={18} />}
+                                        value={password}
+                                        onChange={(event) =>
+                                            setPassword(event.currentTarget.value)
+                                        }
                                         required
                                         size="md"
                                         radius="md"
+                                        autoComplete="current-password"
                                     />
-
-                                    <Group justify="space-between">
-                                        <Checkbox
-                                            label="Remember me"
-                                            color="brand"
-                                            size="sm"
-                                        />
-
-                                        <Anchor
-                                            component="button"
-                                            type="button"
-                                            size="sm"
-                                            c="brand.6"
-                                            fw={600}
-                                        >
-                                            Forgot password?
-                                        </Anchor>
-                                    </Group>
 
                                     <Button
                                         type="submit"
@@ -119,6 +162,8 @@ function Login() {
                                         radius="md"
                                         fullWidth
                                         mt={8}
+                                        loading={loading}
+                                        disabled={!email.trim() || !password}
                                     >
                                         Sign In
                                     </Button>

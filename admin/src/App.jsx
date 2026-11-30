@@ -1,5 +1,6 @@
 
 
+import { useEffect } from "react";
 import {
     BrowserRouter,
     Navigate,
@@ -7,13 +8,22 @@ import {
     Routes,
     useLocation,
 } from "react-router-dom";
-import { Stack, Text, Title } from "@mantine/core";
+
+import {
+    Center,
+    Loader,
+    Stack,
+    Text,
+    Title,
+} from "@mantine/core";
 
 import MainLayout from "./layouts/MainLayout";
 import Login from "./pages/Login";
 
+import useAuthStore from "./store/authSlice";
+import { getCurrentAdmin } from "./services/authService";
+
 const pageTitles = {
-    "/": "Dashboard",
     "/dashboard": "Dashboard",
     "/gurudwaras": "Gurudwara Management",
     "/gurus": "Guru Management",
@@ -24,13 +34,114 @@ const pageTitles = {
     "/settings": "Website Settings",
 };
 
+function AuthInitializer() {
+    useEffect(() => {
+        let active = true;
+
+        const initializeAuth = async () => {
+            try {
+                const response = await getCurrentAdmin();
+                const currentUser = response?.data;
+
+                if (!currentUser) {
+                    throw new Error("Admin session not found.");
+                }
+
+                if (active) {
+                    useAuthStore.getState().setUser(currentUser);
+                }
+            } catch {
+                if (active) {
+                    useAuthStore.getState().clearAuth();
+                }
+            } finally {
+                if (active) {
+                    useAuthStore.getState().setCheckingAuth(false);
+                }
+            }
+        };
+
+        initializeAuth();
+
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    return null;
+}
+
+function LoadingScreen() {
+    return (
+        <Center mih="100vh">
+            <Stack align="center" gap="sm">
+                <Loader size="lg" color="brand" type="bars" />
+                <Text size="sm" c="dimmed">
+                    Checking your session...
+                </Text>
+            </Stack>
+        </Center>
+    );
+}
+
+function ProtectedRoute({ children }) {
+    const isAuthenticated = useAuthStore(
+        (state) => state.isAuthenticated
+    );
+
+    const isCheckingAuth = useAuthStore(
+        (state) => state.isCheckingAuth
+    );
+
+    const location = useLocation();
+
+    if (isCheckingAuth) {
+        return <LoadingScreen />;
+    }
+
+    if (!isAuthenticated) {
+        return (
+            <Navigate
+                to="/login"
+                replace
+                state={{ from: location }}
+            />
+        );
+    }
+
+    return children;
+}
+
+function LoginRoute() {
+    const isAuthenticated = useAuthStore(
+        (state) => state.isAuthenticated
+    );
+
+    const isCheckingAuth = useAuthStore(
+        (state) => state.isCheckingAuth
+    );
+
+    if (isCheckingAuth) {
+        return <LoadingScreen />;
+    }
+
+    if (isAuthenticated) {
+        return <Navigate to="/dashboard" replace />;
+    }
+
+    return <Login />;
+}
+
 function CurrentPage() {
     const location = useLocation();
-    const title = pageTitles[location.pathname] || "Dashboard";
+
+    const title =
+        pageTitles[location.pathname] || "Dashboard";
 
     return (
         <Stack gap="xs">
             <Title order={2}>{title}</Title>
+
             <Text c="dimmed" size="sm">
                 Manage your SikhDwaar website from here.
             </Text>
@@ -41,8 +152,10 @@ function CurrentPage() {
 function App() {
     return (
         <BrowserRouter>
+            <AuthInitializer />
+
             <Routes>
-                <Route path="/login" element={<Login />} />
+                <Route path="/login" element={<LoginRoute />} />
 
                 <Route
                     path="/"
@@ -52,9 +165,11 @@ function App() {
                 <Route
                     path="*"
                     element={
-                        <MainLayout>
-                            <CurrentPage />
-                        </MainLayout>
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <CurrentPage />
+                            </MainLayout>
+                        </ProtectedRoute>
                     }
                 />
             </Routes>
