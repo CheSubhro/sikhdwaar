@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "SikhDwaar",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,15 +10,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@chakra-ui/react": "^3.35.0",
-    "@emotion/react": "^11.14.0",
+    "@mantine/core": "^9.8.3",
+    "@mantine/hooks": "^9.8.3",
+    "@mantine/notifications": "^9.8.3",
+    "@tabler/icons-react": "^3.54.0",
     "axios": "^1.15.2",
     "clsx": "^2.1.1",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "react-icons": "^5.6.0",
     "react-router-dom": "^7.16.0",
-    "react-toastify": "^11.1.0",
     "sass": "^1.99.0",
     "zustand": "^5.0.12"
   },

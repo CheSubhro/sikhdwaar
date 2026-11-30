@@ -1,74 +1,217 @@
 
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  Anchor,
+  Box,
+  Container,
+  Divider,
+  Group,
+  SimpleGrid,
+  Stack,
+  Text,
+} from "@mantine/core";
 
-import React from 'react';
-import { Box, Stack, Text, Link, HStack } from '@chakra-ui/react';
-import { FiGithub, FiTwitter, FiLinkedin } from 'react-icons/fi';
+import {
+  IconBrandFacebook,
+  IconBrandInstagram,
+  IconBrandYoutube,
+  IconBrandX,
+  IconBuildingCommunity,
+  IconMail,
+  IconMapPin,
+  IconPhone,
+  IconArrowUpRight,
+} from "@tabler/icons-react";
+
+import classes from "./Footer.module.css";
+
+const quickLinks = [
+  { label: "Home", path: "/" },
+  { label: "Gurudwaras", path: "/gurudwaras" },
+  { label: "Sikh Gurus", path: "/gurus" },
+  { label: "Articles & News", path: "/posts" },
+  { label: "Gallery", path: "/gallery" },
+];
+
+const importantLinks = [
+  { label: "About SikhDwaar", path: "/about" },
+  { label: "Contact Us", path: "/contact" },
+  { label: "Privacy Policy", path: "/privacy-policy" },
+  { label: "Terms & Conditions", path: "/terms" },
+];
+
+const socialLinks = [
+  {
+    label: "Facebook",
+    icon: IconBrandFacebook,
+    url: "https://facebook.com",
+  },
+  {
+    label: "Instagram",
+    icon: IconBrandInstagram,
+    url: "https://instagram.com",
+  },
+  {
+    label: "YouTube",
+    icon: IconBrandYoutube,
+    url: "https://youtube.com",
+  },
+  {
+    label: "X",
+    icon: IconBrandX,
+    url: "https://x.com",
+  },
+];
 
 const Footer = () => {
-    const currentYear = new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
 
-    return (
-        <Box 
-            as="footer" 
-            bg="#f8fafc" // Soft and premium metallic gray background
-            color="gray.500" 
-            borderTop="1px solid" 
-            borderColor="gray.100"
-            w="100%"
-            mt="auto" // Forces footer to the bottom of the layout structure
+  return (
+    <Box component="footer" className={classes.footer}>
+      <Container size="xl">
+        <SimpleGrid
+          cols={{ base: 1, sm: 2, md: 4 }}
+          spacing={{ base: 35, md: 45 }}
+          py={55}
         >
-            <Stack 
-                maxW="6xl" 
-                mx="auto"
-                px="6"
-                py="6" 
-                direction={{ base: 'column', sm: 'row' }} 
-                spaceY={{ base: '3', sm: '0' }} // Supplies structural vertical spacing on mobile viewports
-                justify="space-between" 
-                align="center"
-            >
-                {/* ©️ Copyright Text Label */}
-                <Text fontSize="sm" fontWeight="medium" color="gray.500">
-                    &copy; {currentYear} <Box as="span" fontWeight="bold" color="blue.600">CheSubhro</Box>. All rights reserved.
-                </Text>
+          {/* Brand */}
+          <Stack gap="md">
+            <Group gap={10}>
+              <Box className={classes.logoIcon}>
+                <IconBuildingCommunity size={27} />
+              </Box>
 
-                {/* 🔗 Social Media Action Anchors (Targeted externally, standard routing preventions omitted) */}
-                <HStack spaceX="6">
-                    <Link 
-                        href="https://github.com/CheSubhro" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        fontSize="lg"
-                        color="gray.500"
-                        _hover={{ color: "blue.600", transform: "scale(1.1)" }}
-                        transition="all 0.2s"
-                    >
-                        <FiGithub />
-                    </Link>
-                    
-                    <Link 
-                        href="#" 
-                        fontSize="lg"
-                        color="gray.500"
-                        _hover={{ color: "sky.500", transform: "scale(1.1)" }}
-                        transition="all 0.2s"
-                    >
-                        <FiTwitter />
-                    </Link>
-                    
-                    <Link 
-                        href="#" 
-                        fontSize="lg"
-                        color="gray.500"
-                        _hover={{ color: "blue.700", transform: "scale(1.1)" }}
-                        transition="all 0.2s"
-                    >
-                        <FiLinkedin />
-                    </Link>
-                </HStack>
+              <Text className={classes.brandName}>
+                SikhDwaar
+              </Text>
+            </Group>
+
+            <Text className={classes.description}>
+              Discover the rich heritage, history, teachings
+              and spiritual legacy of Sikhism. Explore
+              Gurudwaras, Sikh Gurus and the timeless
+              traditions of the Sikh community.
+            </Text>
+
+            <Group gap={10}>
+              {socialLinks.map((social) => {
+                const SocialIcon = social.icon;
+
+                return (
+                  <Anchor
+                    key={social.label}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className={classes.socialLink}
+                  >
+                    <SocialIcon size={19} />
+                  </Anchor>
+                );
+              })}
+            </Group>
+          </Stack>
+
+          {/* Quick Links */}
+          <Stack gap="md">
+            <Text className={classes.heading}>
+              Quick Links
+            </Text>
+
+            <Stack gap={12}>
+              {quickLinks.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={classes.footerLink}
+                >
+                  <IconArrowUpRight size={15} />
+                  {item.label}
+                </Link>
+              ))}
             </Stack>
-        </Box>
-    );
+          </Stack>
+
+          {/* Important Links */}
+          <Stack gap="md">
+            <Text className={classes.heading}>
+              Important Links
+            </Text>
+
+            <Stack gap={12}>
+              {importantLinks.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={classes.footerLink}
+                >
+                  <IconArrowUpRight size={15} />
+                  {item.label}
+                </Link>
+              ))}
+            </Stack>
+          </Stack>
+
+          {/* Contact Information */}
+          <Stack gap="md">
+            <Text className={classes.heading}>
+              Get In Touch
+            </Text>
+
+            <Group align="flex-start" gap={12} wrap="nowrap">
+              <IconMapPin
+                size={20}
+                className={classes.contactIcon}
+              />
+              <Text className={classes.contactText}>
+                India
+              </Text>
+            </Group>
+
+            <Group align="center" gap={12} wrap="nowrap">
+              <IconMail
+                size={20}
+                className={classes.contactIcon}
+              />
+              <Text className={classes.contactText}>
+                info@sikhdwaar.com
+              </Text>
+            </Group>
+
+            <Group align="center" gap={12} wrap="nowrap">
+              <IconPhone
+                size={20}
+                className={classes.contactIcon}
+              />
+              <Text className={classes.contactText}>
+                Contact us for enquiries
+              </Text>
+            </Group>
+          </Stack>
+        </SimpleGrid>
+
+        <Divider color="#39414D" />
+
+        <Group
+          justify="space-between"
+          align="center"
+          py="lg"
+          gap="sm"
+          className={classes.bottomBar}
+        >
+          <Text className={classes.copyright}>
+            © {currentYear} SikhDwaar. All rights reserved.
+          </Text>
+
+          <Text className={classes.bottomText}>
+            Preserving Sikh Heritage & History
+          </Text>
+        </Group>
+      </Container>
+    </Box>
+  );
 };
 
 export default Footer;

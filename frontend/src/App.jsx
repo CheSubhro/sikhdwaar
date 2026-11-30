@@ -1,23 +1,27 @@
 
-import React from 'react'
-import { BrowserRouter as Router } from 'react-router-dom'
-import { ChakraProvider, defaultSystem } from '@chakra-ui/react'
-import { ErrorBoundary } from './components/common';
-import MainLayout from './layouts/MainLayout';
+import React from "react";
+import { BrowserRouter as Router } from "react-router-dom";
+
+import { MantineProvider } from "@mantine/core";
+import { Notifications } from "@mantine/notifications";
+
+import { ErrorBoundary } from "./components/common";
+import MainLayout from "./layouts/MainLayout";
+
+import theme from "./theme";
 
 function App() {
     return (
-        <ChakraProvider value={defaultSystem}>
+        <MantineProvider theme={theme} defaultColorScheme="light">
+            <Notifications position="top-right" />
+
             <Router>
-                <ErrorBoundary>
-                    <MainLayout>
-                        {/* <Home /> */}
-                        <h1>Welcome to CheSubhro's App</h1>
-                    </MainLayout>
-                </ErrorBoundary> 
+                <MainLayout>
+                    <h1>Welcome to SikhDwaar</h1>
+                </MainLayout>
             </Router>
-        </ChakraProvider>
-    )
+        </MantineProvider>
+    );
 }
 
-export default App
+export default App;
