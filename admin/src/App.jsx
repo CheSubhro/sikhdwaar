@@ -31,6 +31,8 @@ import ViewGuru from "./pages/ViewGuru";
 import Posts from "./pages/Posts";
 import PostForm from "./pages/PostForm";
 import ViewPost from "./pages/ViewPost";
+import Gallery from "./pages/Gallery";
+import GalleryForm from "./pages/GalleryForm";
 
 import useAuthStore from "./store/authSlice";
 import { getCurrentAdmin } from "./services/authService";
@@ -315,6 +317,37 @@ function App() {
                         <ProtectedRoute>
                             <MainLayout>
                                 <ViewPost />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/gallery"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <Gallery />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+                    path="/gallery/create"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <GalleryForm />
+                            </MainLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/gallery/:id/edit"
+                    element={
+                        <ProtectedRoute>
+                            <MainLayout>
+                                <GalleryForm />
                             </MainLayout>
                         </ProtectedRoute>
                     }
