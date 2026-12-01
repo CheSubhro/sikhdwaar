@@ -22,6 +22,8 @@ import {
 } from "@tabler/icons-react";
 import classes from "./Home.module.css";
 
+import FeaturedGurudwaras from "../components/sections/FeaturedGurudwaras/FeaturedGurudwaras";
+
 const Home = () => {
     return (
         <Box component="main">
@@ -161,6 +163,7 @@ const Home = () => {
                     </SimpleGrid>
                 </Container>
             </Box>
+            <FeaturedGurudwaras />
         </Box>
     );
 };
