@@ -24,6 +24,7 @@ import classes from "./Home.module.css";
 
 import FeaturedGurudwaras from "../components/sections/FeaturedGurudwaras/FeaturedGurudwaras";
 import FeaturedGurus from "../components/sections/FeaturedGurus/FeaturedGurus";
+import LatestPosts from "../components/sections/LatestPosts/LatestPosts";
 
 const Home = () => {
     return (
@@ -166,6 +167,7 @@ const Home = () => {
             </Box>
             <FeaturedGurudwaras />
             <FeaturedGurus />
+            <LatestPosts />
         </Box>
     );
 };
