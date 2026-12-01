@@ -1,0 +1,316 @@
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 0 100px;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(224, 101, 56, 0.09), transparent 27%),
+        linear-gradient(115deg, #fffaf6 0%, #fff5ed 52%, #fffaf7 100%);
+}
+
+.heroGrid {
+    align-items: center;
+}
+
+.heroContent {
+    max-width: 610px;
+    justify-content: center;
+}
+
+.eyebrow {
+    width: fit-content;
+    height: 34px;
+    padding: 0 13px;
+    border: 1px solid #f4d2c2;
+    border-radius: 30px;
+    background: #fff0e8;
+    color: #bd512d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+.heroTitle {
+    color: #172033;
+    font-size: clamp(42px, 5vw, 66px);
+    font-weight: 800;
+    line-height: 1.13;
+    letter-spacing: -2.2px;
+}
+
+.accentText {
+    color: #e06538;
+}
+
+.heroDescription {
+    max-width: 540px;
+    color: #475569;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.85;
+}
+
+.heroActions {
+    margin-top: 7px;
+}
+
+.primaryButton {
+    height: 52px;
+    padding: 0 21px;
+    border-radius: 9px;
+    background: #e06538;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.primaryButton:hover {
+    background: #c65329;
+}
+
+.secondaryButton {
+    height: 52px;
+    padding: 0 21px;
+    border: 1px solid #e6b9a5;
+    border-radius: 9px;
+    color: #a94320;
+    background: rgba(255, 255, 255, 0.55);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.secondaryButton:hover {
+    border-color: #e06538;
+    background: #fff0e8;
+    color: #a94320;
+}
+
+.values {
+    margin-top: 18px;
+    padding-top: 23px;
+    border-top: 1px solid #eaded6;
+}
+
+.valueIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #ffebe1;
+    color: #d45d34;
+}
+
+.valueText {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.heroVisual {
+    position: relative;
+    padding: 0 10px 35px 15px;
+}
+
+.imageFrame {
+    position: relative;
+    height: 525px;
+    overflow: hidden;
+    border: 7px solid rgba(255, 255, 255, 0.9);
+    border-radius: 190px 190px 18px 18px;
+    background: #e8d6c6;
+    box-shadow: 0 25px 65px rgba(70, 43, 27, 0.17);
+}
+
+.heroImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.imageGradient {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            rgba(15, 23, 42, 0.08) 30%,
+            rgba(15, 23, 42, 0.78) 100%);
+}
+
+.imageCaption {
+    position: absolute;
+    right: 27px;
+    bottom: 27px;
+    left: 27px;
+    color: #fff;
+}
+
+.captionLabel {
+    margin-bottom: 7px;
+    color: #ffd1b9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.captionTitle {
+    margin-bottom: 7px;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.captionLocation {
+    color: #f1f5f9;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.floatingCard {
+    position: absolute;
+    right: -8px;
+    bottom: 85px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    max-width: 275px;
+    padding: 16px 19px;
+    border: 1px solid #f2e5dc;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(45, 35, 28, 0.14);
+}
+
+.floatingIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #fff0e8;
+    color: #e06538;
+}
+
+.floatingTitle {
+    color: #172033;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.floatingText {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.photoCredit {
+    position: absolute;
+    right: 12px;
+    bottom: 5px;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+}
+
+.photoCredit a {
+    color: #a94320;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 991px) {
+    .hero {
+        padding: 65px 0 80px;
+    }
+
+    .heroTitle {
+        font-size: clamp(42px, 6vw, 58px);
+    }
+
+    .imageFrame {
+        height: 460px;
+    }
+
+    .floatingCard {
+        right: -3px;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero {
+        padding: 55px 0 65px;
+    }
+
+    .heroContent {
+        max-width: 100%;
+    }
+
+    .heroTitle {
+        font-size: clamp(40px, 10vw, 54px);
+        letter-spacing: -1.5px;
+    }
+
+    .heroDescription {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .heroActions {
+        align-items: stretch;
+    }
+
+    .heroActions button {
+        flex: 1;
+    }
+
+    .heroVisual {
+        margin-top: 5px;
+        padding: 0 8px 38px;
+    }
+
+    .imageFrame {
+        height: 430px;
+        border-radius: 150px 150px 15px 15px;
+    }
+
+    .floatingCard {
+        right: 0;
+        bottom: 78px;
+    }
+}
+
+@media (max-width: 480px) {
+    .heroActions {
+        flex-direction: column;
+    }
+
+    .heroActions button {
+        width: 100%;
+    }
+
+    .imageFrame {
+        height: 370px;
+        border-radius: 125px 125px 14px 14px;
+    }
+
+    .floatingCard {
+        right: -2px;
+        max-width: 245px;
+        padding: 12px;
+    }
+
+    .captionTitle {
+        font-size: 21px;
+    }
+
+    .values>div {
+        gap: 13px;
+    }
+}
