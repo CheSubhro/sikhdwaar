@@ -22,4 +22,34 @@ export const getGurus = async (params = {}) => {
     return response.data;
 };
 
+export const getGuruById = async (id) => {
+    const response = await getGurus({
+        page: 1,
+        limit: 100,
+    });
+
+    const payload =
+        response?.data?.data ||
+        response?.data ||
+        response;
+
+    const gurus = Array.isArray(payload)
+        ? payload
+        : payload?.gurus ||
+          payload?.items ||
+          payload?.results ||
+          [];
+
+    const guru = gurus.find(
+        (item) => String(item._id || item.id) === String(id)
+    );
+
+    if (!guru) {
+        throw new Error("Sikh Guru not found.");
+    }
+
+    return guru;
+};
+
+
 

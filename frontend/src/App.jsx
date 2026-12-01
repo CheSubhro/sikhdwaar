@@ -10,6 +10,7 @@ import Home from "./pages/Home";
 import GurudwaraDirectory from "./pages/GurudwaraDirectory/GurudwaraDirectory";
 import GurudwaraDetails from "./pages/GurudwaraDetails/GurudwaraDetails";
 import GuruDirectory from "./pages/GuruDirectory/GuruDirectory";
+import GuruDetails from "./pages/GuruDetails/GuruDetails";
 import theme from "./theme";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
                         <Route path="/gurudwaras" element={<GurudwaraDirectory />}/>
                         <Route path="/gurudwaras/:id" element={<GurudwaraDetails />}/>
                         <Route path="/gurus" element={<GuruDirectory />} />
+                        <Route path="/gurus/:id" element={<GuruDetails />} />
                     </Routes>
                 </MainLayout>
             </Router>

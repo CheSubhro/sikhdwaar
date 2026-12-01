@@ -1,0 +1,89 @@
+.page {
+    width: 100%;
+    min-height: 70vh;
+    padding-bottom: 70px;
+    overflow-x: clip;
+    background: #fcfaf7;
+}
+
+.hero {
+    overflow: hidden;
+    border: 1px solid #eee5dd;
+    background: #fff;
+}
+
+.heroImage {
+    width: 100%;
+    height: 100%;
+    min-height: 350px;
+    object-fit: cover;
+}
+
+.heroContent {
+    min-height: 350px;
+    height: 100%;
+    padding: 35px;
+}
+
+.guruTitle {
+    color: #172033;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .heroImage {
+        height: 300px;
+        min-height: 0;
+    }
+
+    .heroContent {
+        min-height: auto;
+        padding: 25px 20px;
+    }
+
+    .guruTitle {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .heroImage {
+        height: 240px;
+    }
+
+    .heroContent {
+        padding: 22px 16px;
+    }
+
+    .guruTitle {
+        font-size: 26px;
+    }
+
+
+.timelineItem {
+    position: relative;
+    padding-left: 18px;
+    border-left: 2px solid #f0d5c6;
+}
+
+.timelineItem::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e06538;
+    border: 2px solid #fff;
+}
+
+@media (max-width: 768px) {
+    .timelineItem {
+        padding-left: 15px;
+    }
+}
+}
