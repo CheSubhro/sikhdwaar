@@ -16,6 +16,7 @@ import PostDetails from "./pages/PostDetails/PostDetails";
 import Gallery from "./pages/Gallery/Gallery";
 import About from "./pages/About/About";
 import Contact from "./pages/Contact/Contact";
+import Terms from "./pages/Terms/Terms";
 
 import theme from "./theme";
 
@@ -37,6 +38,7 @@ function App() {
                         <Route path="/gallery" element={<Gallery />} />
                         <Route path="/about" element={<About />} />
                         <Route path="/contact" element={<Contact />} />
+                        <Route path="/terms" element={<Terms />} />
 
                     </Routes>
                 </MainLayout>

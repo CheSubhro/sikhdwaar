@@ -1,0 +1,130 @@
+.page {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.hero {
+    background: linear-gradient(115deg, #25201d, #443027 55%, #6b402d);
+}
+
+.heroContainer {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.breadcrumb {
+    color: #e5d5c9;
+    font-size: 13px;
+}
+
+.breadcrumbLink {
+    color: #e5d5c9;
+    text-decoration: none;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 30px;
+    color: #f0b18e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.heroTitle {
+    color: #ffffff;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 800;
+}
+
+.heroTitle span {
+    color: #f0a078;
+}
+
+.heroDescription {
+    max-width: 600px;
+    color: #e8ded7;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.contentSection {
+    padding: 75px 0;
+}
+
+.introduction,
+.section {
+    padding-bottom: 27px;
+    border-bottom: 1px solid #eee8e2;
+}
+
+.introduction h3,
+.section h3,
+.contactBox h3 {
+    margin-bottom: 13px;
+    color: #29221e;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.introduction p,
+.paragraph,
+.contactBox p {
+    margin-bottom: 12px;
+    color: #53606b;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.updated {
+    margin-top: 18px;
+    color: #d65d35 !important;
+    font-size: 13px !important;
+    font-weight: 700;
+}
+
+.contactBox {
+    padding: 28px;
+    border-radius: 15px;
+    background: #faf4ee;
+}
+
+.contactBox a {
+    color: #d65d35;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.contactBox a:hover {
+    color: #a94325;
+}
+
+@media (max-width: 767px) {
+    .heroContainer {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .contentSection {
+        padding: 50px 0;
+    }
+
+    .introduction h3,
+    .section h3,
+    .contactBox h3 {
+        font-size: 19px;
+    }
+
+    .introduction p,
+    .paragraph,
+    .contactBox p {
+        font-size: 14px;
+    }
+}
