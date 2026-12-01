@@ -1,0 +1,377 @@
+.page {
+    width: 100%;
+    overflow-x: clip;
+    background: #ffffff;
+}
+
+/* Heritage Banner */
+.banner {
+    position: relative;
+    overflow: hidden;
+    min-height: 285px;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(224, 101, 56, 0.18), transparent 28%),
+        linear-gradient(120deg, #28231f 0%, #44352c 55%, #65412f 100%);
+}
+
+.banner::before,
+.banner::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.banner::before {
+    width: 430px;
+    height: 430px;
+    right: -90px;
+    top: -220px;
+}
+
+.banner::after {
+    width: 320px;
+    height: 320px;
+    right: -35px;
+    top: -165px;
+}
+
+.bannerContainer {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.bannerContent {
+    max-width: 720px;
+    padding: 52px 0;
+}
+
+.breadcrumb {
+    margin-bottom: 22px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+    color: #ffffff;
+}
+
+.breadcrumb span {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.breadcrumb :global(.mantine-Text-root) {
+    color: #ffffff;
+}
+
+.bannerBadge {
+    height: 27px;
+    padding: 0 11px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(224, 101, 56, 0.18);
+    color: #ffd2bd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.bannerTitle {
+    margin-top: 16px;
+    color: #ffffff;
+    font-size: clamp(34px, 5vw, 50px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.2px;
+}
+
+.bannerDescription {
+    max-width: 610px;
+    margin-top: 13px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.bannerDecoration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 23px;
+}
+
+.bannerDecoration span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 5px;
+    background: #E06538;
+}
+
+.bannerDecoration span:nth-child(2) {
+    width: 13px;
+    opacity: 0.65;
+}
+
+.bannerDecoration span:nth-child(3) {
+    width: 7px;
+    opacity: 0.4;
+}
+
+/* Main Content */
+.content {
+    padding-top: 76px;
+    padding-bottom: 90px;
+}
+
+.sectionHeading {
+    max-width: 650px;
+}
+
+.eyebrow {
+    margin-bottom: 9px;
+    color: #E06538;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.sectionTitle {
+    color: #25211e;
+    font-size: clamp(27px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.sectionDescription {
+    margin-top: 10px;
+    color: #647078;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Filters */
+.filterBar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #eee8e2;
+    border-radius: 12px;
+    background: #fcfaf8;
+}
+
+.searchInput {
+    flex: 1;
+}
+
+.searchInput input,
+.categorySelect input {
+    min-height: 44px;
+    border-color: #e8e1da;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.searchInput input:focus,
+.categorySelect input:focus {
+    border-color: #E06538;
+}
+
+.resultCount {
+    color: #647078;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Post Cards */
+.postCard {
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid #eee9e4;
+    background: #ffffff;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.postCard:hover {
+    transform: translateY(-5px);
+    border-color: #ead3c7;
+    box-shadow: 0 15px 35px rgba(54, 39, 29, 0.09);
+}
+
+.imageWrapper {
+    position: relative;
+    height: 225px;
+    overflow: hidden;
+    background: #f1eae3;
+}
+
+.postImage {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.postCard:hover .postImage {
+    transform: scale(1.045);
+}
+
+.imagePlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #b58b75;
+    background:
+        linear-gradient(135deg, #f3e8df, #e9d7c8);
+}
+
+.categoryBadge {
+    position: absolute;
+    left: 16px;
+    bottom: 15px;
+    height: 27px;
+    padding: 0 11px;
+    background: #E06538;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cardBody {
+    min-height: 260px;
+    padding: 21px;
+}
+
+.date {
+    color: #8a817a;
+}
+
+.postTitle {
+    color: #29231f;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.postDescription {
+    color: #687078;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.readMore {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-left: 0;
+    color: #C65329;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.readMore:hover {
+    color: #a94320;
+    background: transparent;
+}
+
+/* Loading & Empty */
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 260px;
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 300px;
+    padding: 35px 20px;
+    border: 1px dashed #e4d9d0;
+    border-radius: 14px;
+    background: #fcfaf8;
+    color: #b58b75;
+}
+
+.emptyState h3 {
+    color: #29231f;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+    .banner {
+        min-height: 260px;
+    }
+
+    .bannerContent {
+        padding: 38px 0;
+    }
+
+    .bannerTitle {
+        font-size: 35px;
+        letter-spacing: -0.7px;
+    }
+
+    .bannerDescription {
+        max-width: 100%;
+        font-size: 14px;
+    }
+
+    .content {
+        padding-top: 52px;
+        padding-bottom: 60px;
+    }
+
+    .filterBar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 13px;
+    }
+
+    .searchInput,
+    .categorySelect {
+        width: 100%;
+    }
+
+    .imageWrapper,
+    .postImage {
+        height: 215px;
+    }
+
+    .cardBody {
+        min-height: 245px;
+    }
+}
+
+@media (max-width: 380px) {
+    .bannerTitle {
+        font-size: 31px;
+    }
+
+    .sectionTitle {
+        font-size: 26px;
+    }
+}

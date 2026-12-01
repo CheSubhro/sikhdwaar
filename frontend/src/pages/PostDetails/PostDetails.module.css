@@ -1,0 +1,250 @@
+.page {
+    width: 100%;
+    overflow-x: clip;
+    background: #ffffff;
+}
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 65vh;
+}
+
+/* Header */
+.header {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(224, 101, 56, 0.17), transparent 28%),
+        linear-gradient(120deg, #28231f 0%, #44352c 55%, #65412f 100%);
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    right: -110px;
+    top: -210px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.headerContainer {
+    position: relative;
+    z-index: 1;
+    padding-top: 43px;
+    padding-bottom: 54px;
+}
+
+.breadcrumb {
+    margin-bottom: 27px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    color: #ffffff;
+}
+
+.breadcrumb span {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.breadcrumb :global(.mantine-Text-root) {
+    color: #ffffff;
+}
+
+.categoryBadge {
+    height: 27px;
+    padding: 0 12px;
+    background: rgba(224, 101, 56, 0.2);
+    color: #ffd2bd;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.title {
+    max-width: 900px;
+    margin-top: 18px;
+    color: #ffffff;
+    font-size: clamp(30px, 4.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.subtitle {
+    max-width: 780px;
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+.meta {
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Content */
+.contentContainer {
+    padding-top: 35px;
+    padding-bottom: 85px;
+}
+
+.backButton {
+    margin-bottom: 22px;
+    padding-left: 0;
+    font-weight: 650;
+}
+
+.coverWrapper {
+    width: 100%;
+    max-height: 510px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #f1eae3;
+}
+
+.coverImage {
+    width: 100%;
+    max-height: 510px;
+    object-fit: cover;
+}
+
+.articleBody {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 38px 42px;
+    border: 1px solid #eee9e4;
+    background: #ffffff;
+}
+
+.articleContent {
+    color: #374151;
+    font-size: 16px;
+    line-height: 1.95;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Related Stories */
+.relatedSection {
+    margin-top: 85px;
+}
+
+.eyebrow {
+    color: #E06538;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.relatedTitle {
+    margin-top: 8px;
+    color: #25211e;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.relatedCard {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #eee9e4;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.relatedCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(54, 39, 29, 0.09);
+}
+
+.relatedPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 170px;
+    color: #b58b75;
+    background: #f1eae3;
+}
+
+.relatedCategory {
+    color: #C65329;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.relatedCardTitle {
+    min-height: 48px;
+    color: #29231f;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+
+.relatedLink {
+    align-self: flex-start;
+    padding-left: 0;
+    color: #C65329;
+    font-weight: 700;
+}
+
+@media (max-width: 767px) {
+    .headerContainer {
+        padding-top: 32px;
+        padding-bottom: 40px;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .contentContainer {
+        padding-top: 25px;
+        padding-bottom: 60px;
+    }
+
+    .coverWrapper,
+    .coverImage {
+        max-height: 300px;
+    }
+
+    .articleBody {
+        margin-top: 22px;
+        padding: 24px 19px;
+    }
+
+    .articleContent {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+
+    .relatedSection {
+        margin-top: 60px;
+    }
+
+    .relatedTitle {
+        font-size: 26px;
+    }
+}

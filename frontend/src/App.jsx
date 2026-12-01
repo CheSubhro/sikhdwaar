@@ -11,6 +11,9 @@ import GurudwaraDirectory from "./pages/GurudwaraDirectory/GurudwaraDirectory";
 import GurudwaraDetails from "./pages/GurudwaraDetails/GurudwaraDetails";
 import GuruDirectory from "./pages/GuruDirectory/GuruDirectory";
 import GuruDetails from "./pages/GuruDetails/GuruDetails";
+import Posts from "./pages/Posts/Posts";
+import PostDetails from "./pages/PostDetails/PostDetails";
+
 import theme from "./theme";
 
 function App() {
@@ -26,6 +29,8 @@ function App() {
                         <Route path="/gurudwaras/:id" element={<GurudwaraDetails />}/>
                         <Route path="/gurus" element={<GuruDirectory />} />
                         <Route path="/gurus/:id" element={<GuruDetails />} />
+                        <Route path="/posts" element={<Posts />} />
+                        <Route path="/posts/:id" element={<PostDetails />} />
                     </Routes>
                 </MainLayout>
             </Router>
