@@ -27,6 +27,7 @@ import FeaturedGurus from "../components/sections/FeaturedGurus/FeaturedGurus";
 import LatestPosts from "../components/sections/LatestPosts/LatestPosts";
 import GalleryPreview from "../components/sections/GalleryPreview/GalleryPreview";
 import AboutPreview from "../components/sections/AboutPreview/AboutPreview";
+import CommunityCTA from "../components/sections/CommunityCTA/CommunityCTA";
 
 const Home = () => {
     return (
@@ -172,6 +173,7 @@ const Home = () => {
             <LatestPosts />
             <GalleryPreview />
             <AboutPreview />
+            <CommunityCTA />
         </Box>
     );
 };

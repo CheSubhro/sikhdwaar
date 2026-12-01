@@ -1,0 +1,221 @@
+.section {
+    padding: 85px 0 95px;
+    background: #ffffff;
+}
+
+.ctaBanner {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 35px;
+    border-radius: 20px;
+    background: #a94320;
+    isolation: isolate;
+}
+
+.decorCircleOne,
+.decorCircleTwo {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.decorCircleOne {
+    top: -170px;
+    right: -65px;
+    width: 430px;
+    height: 430px;
+}
+
+.decorCircleTwo {
+    top: -110px;
+    right: 5px;
+    width: 310px;
+    height: 310px;
+}
+
+.bannerContent {
+    position: relative;
+    z-index: 1;
+    max-width: 690px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #ffd3bd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.heading {
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.8px;
+}
+
+.bannerDescription {
+    max-width: 590px;
+    color: #ffe8dc;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.bannerButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.primaryButton {
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #a94320;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.primaryButton:hover {
+    background: #fff0e8;
+    color: #873619;
+}
+
+.secondaryButton {
+    height: 46px;
+    padding: 0 20px;
+    border-color: rgba(255, 255, 255, 0.65);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.secondaryButton:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.actionsSection {
+    padding-top: 75px;
+}
+
+.sectionHeading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.subHeading {
+    color: #172033;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.subDescription {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.actionCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 225px;
+    padding: 26px;
+    border: 1px solid #f0e5dc;
+    border-radius: 13px;
+    background: #fffaf6;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.actionCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(60, 40, 25, 0.07);
+}
+
+.actionIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: #fff0e8;
+    color: #d45d34;
+}
+
+.actionTitle {
+    margin-bottom: 8px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.actionDescription {
+    margin-bottom: 13px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.actionButton {
+    margin-top: auto;
+    padding-left: 0;
+    color: #bd512d;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.actionButton:hover {
+    background: transparent;
+    color: #923c1e;
+}
+
+@media (max-width: 767px) {
+    .section {
+        padding: 60px 0 70px;
+    }
+
+    .ctaBanner {
+        padding: 48px 20px;
+        border-radius: 15px;
+    }
+
+    .heading {
+        font-size: 31px;
+    }
+
+    .bannerDescription {
+        font-size: 14px;
+    }
+
+    .bannerButtons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .bannerButtons>a {
+        width: 100%;
+    }
+
+    .actionsSection {
+        padding-top: 55px;
+    }
+
+    .subHeading {
+        font-size: 25px;
+    }
+
+    .actionCard {
+        min-height: 195px;
+    }
+}
