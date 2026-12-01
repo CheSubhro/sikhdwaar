@@ -17,6 +17,7 @@ import Gallery from "./pages/Gallery/Gallery";
 import About from "./pages/About/About";
 import Contact from "./pages/Contact/Contact";
 import Terms from "./pages/Terms/Terms";
+import NotFound from "./pages/NotFound/NotFound";
 
 import theme from "./theme";
 
@@ -39,6 +40,7 @@ function App() {
                         <Route path="/about" element={<About />} />
                         <Route path="/contact" element={<Contact />} />
                         <Route path="/terms" element={<Terms />} />
+                        <Route path="*" element={<NotFound />} />
 
                     </Routes>
                 </MainLayout>
