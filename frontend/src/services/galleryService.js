@@ -15,3 +15,17 @@ export const getGalleryPreview = async () => {
 
     return response.data;
 };
+
+
+export const getGalleryItems = async (params = {}) => {
+    const response = await api.get("/gallery", {
+        params: {
+            limit: 100,
+            page: 1,
+            ...params,
+        },
+    });
+
+    return response.data;
+};
+
