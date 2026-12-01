@@ -8,6 +8,7 @@ import { Notifications } from "@mantine/notifications";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import GurudwaraDirectory from "./pages/GurudwaraDirectory/GurudwaraDirectory";
+import GurudwaraDetails from "./pages/GurudwaraDetails/GurudwaraDetails";
 import theme from "./theme";
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
                     <Routes>
                         <Route path="/" element={<Home />} />
                         <Route path="/gurudwaras" element={<GurudwaraDirectory />}/>
+                        <Route path="/gurudwaras/:id" element={<GurudwaraDetails />}/>
                     </Routes>
                 </MainLayout>
             </Router>

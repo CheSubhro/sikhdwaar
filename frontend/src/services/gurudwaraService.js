@@ -29,3 +29,33 @@ export const getGurudwaras = async () => {
 
     return response.data;
 };
+
+// Gurudwara Details
+export const getGurudwaraById = async (id) => {
+    const response = await getGurudwaras({
+        page: 1,
+        limit: 100,
+    });
+
+    const payload =
+        response?.data?.data ||
+        response?.data ||
+        response;
+
+    const gurudwaras = Array.isArray(payload)
+        ? payload
+        : payload?.gurudwaras ||
+          payload?.items ||
+          payload?.results ||
+          [];
+
+    const gurudwara = gurudwaras.find(
+        (item) => String(item._id || item.id) === String(id)
+    );
+
+    if (!gurudwara) {
+        throw new Error("Gurudwara not found.");
+    }
+
+    return gurudwara;
+};
