@@ -89,7 +89,7 @@ const Navbar = () => {
                             to="/contact"
                             rightSection={<IconArrowUpRight size={17} />}
                             className={classes.contactButton}
-                            visibleFrom="sm"
+                            visibleFrom="md"
                         >
                             Contact Us
                         </Button>
@@ -98,7 +98,7 @@ const Navbar = () => {
                         <Burger
                             opened={opened}
                             onClick={toggle}
-                            hiddenFrom="sm"
+                            hiddenFrom="md"
                             size="sm"
                             aria-label="Toggle navigation"
                             color="#E06538"
