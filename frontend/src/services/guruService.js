@@ -16,3 +16,10 @@ export const getFeaturedGurus = async () => {
 
     return response.data;
 };
+
+export const getGurus = async (params = {}) => {
+    const response = await api.get("/gurus", { params });
+    return response.data;
+};
+
+
