@@ -1,0 +1,181 @@
+.section {
+    padding: 95px 0;
+    background: #ffffff;
+}
+
+.content {
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.eyebrow {
+    width: fit-content;
+    padding: 8px 13px;
+    background: #fff0e8;
+    color: #bd512d;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.heading {
+    max-width: 560px;
+    color: #172033;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.heading span {
+    color: #e06538;
+}
+
+.description {
+    max-width: 560px;
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.missionBox {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    max-width: 560px;
+    padding: 21px;
+    border-left: 4px solid #e06538;
+    border-radius: 9px;
+    background: #fff7f2;
+}
+
+.missionIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #fce4d8;
+    color: #c65329;
+}
+
+.missionTitle {
+    margin-bottom: 5px;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.missionText {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.aboutButton {
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 8px;
+    background: #e06538;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.aboutButton:hover {
+    background: #c65329;
+}
+
+.valuesArea {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px;
+    border: 1px solid #f1e5dc;
+    border-radius: 18px;
+    background: #fffaf6;
+}
+
+.valuesHeader {
+    margin-bottom: 24px;
+}
+
+.valuesEyebrow {
+    margin-bottom: 8px;
+    color: #bd512d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.valuesTitle {
+    margin-bottom: 7px;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.valuesDescription {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.valueCard {
+    min-height: 185px;
+    padding: 22px 18px;
+    border: 1px solid #f0e5dc;
+    border-radius: 12px;
+    background: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.valueCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(60, 40, 25, 0.07);
+}
+
+.valueIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: #fff0e8;
+    color: #d45d34;
+}
+
+.valueTitle {
+    margin-bottom: 8px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.valueText {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+@media (max-width: 767px) {
+    .section {
+        padding: 65px 0;
+    }
+
+    .heading {
+        font-size: 32px;
+    }
+
+    .valuesArea {
+        padding: 22px 16px;
+    }
+
+    .valueCard {
+        min-height: 160px;
+    }
+}

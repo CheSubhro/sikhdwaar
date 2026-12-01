@@ -26,6 +26,7 @@ import FeaturedGurudwaras from "../components/sections/FeaturedGurudwaras/Featur
 import FeaturedGurus from "../components/sections/FeaturedGurus/FeaturedGurus";
 import LatestPosts from "../components/sections/LatestPosts/LatestPosts";
 import GalleryPreview from "../components/sections/GalleryPreview/GalleryPreview";
+import AboutPreview from "../components/sections/AboutPreview/AboutPreview";
 
 const Home = () => {
     return (
@@ -170,6 +171,7 @@ const Home = () => {
             <FeaturedGurus />
             <LatestPosts />
             <GalleryPreview />
+            <AboutPreview />
         </Box>
     );
 };
