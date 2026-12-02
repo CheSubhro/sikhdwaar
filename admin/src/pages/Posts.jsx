@@ -103,13 +103,13 @@ const Posts = () => {
         }
     };
 
+
     const getStatusColor = (post) => {
-        if (post.published) return "green";
-        return "gray";
+        return post.status === "published" ? "green" : "gray";
     };
 
     const getStatusLabel = (post) => {
-        return post.published ? "Published" : "Draft";
+        return post.status === "published" ? "Published" : "Draft";
     };
 
     const getTypeColor = (postType) => {

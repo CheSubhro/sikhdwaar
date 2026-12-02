@@ -1,0 +1,57 @@
+.wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.loadingText {
+    color: #64717d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.iconWrapper,
+.errorIcon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.iconWrapper {
+    color: #d65d35;
+    background: #f9e9df;
+}
+
+.errorIcon {
+    color: #c65329;
+    background: #fff0e9;
+}
+
+.title {
+    color: #29221e;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.description {
+    max-width: 420px;
+    color: #64717d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.actionButton {
+    color: #ffffff;
+    background: #e06538;
+    font-weight: 700;
+}
+
+.actionButton:hover {
+    background: #c65329;
+}

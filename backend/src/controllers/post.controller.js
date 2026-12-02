@@ -37,6 +37,16 @@ const parseRequestBody = (body) => {
         parsedBody.isFeatured = parsedBody.isFeatured === "true";
     }
 
+    if (parsedBody.published !== undefined && parsedBody.status === undefined) {
+        const isPublished =
+            parsedBody.published === true || parsedBody.published === "true";
+        parsedBody.status = isPublished ? "published" : "draft";
+    }
+
+    if (parsedBody.excerpt === undefined && parsedBody.shortDescription !== undefined) {
+        parsedBody.excerpt = parsedBody.shortDescription;
+    }
+
     return parsedBody;
 };
 

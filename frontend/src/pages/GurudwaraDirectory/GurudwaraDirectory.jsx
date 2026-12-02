@@ -26,6 +26,11 @@ import {
 import { Link } from "react-router-dom";
 import { getGurudwaras } from "../../services/gurudwaraService";
 import classes from "./GurudwaraDirectory.module.css";
+import {
+    LoadingState,
+    EmptyState,
+    ErrorState,
+} from "../../components/common/Feedback/Feedback";
 
 const getList = (response) => {
     const payload =
@@ -237,54 +242,22 @@ const GurudwaraDirectory = () => {
                 </Box>
 
                 {loading && (
-                    <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="lg">
-                        {Array.from({ length: 6 }).map((_, index) => (
-                            <Card key={index} radius="lg" padding="md">
-                                <Skeleton height={210} radius="md" />
-                                <Skeleton height={20} mt="md" width="70%" />
-                                <Skeleton height={14} mt="sm" width="45%" />
-                                <Skeleton height={40} mt="md" />
-                            </Card>
-                        ))}
-                    </SimpleGrid>
+                    <LoadingState message="Loading Gurudwaras..." />
                 )}
 
                 {!loading && error && (
-                    <Alert
-                        color="red"
-                        title="Unable to load Gurudwaras"
-                        icon={<IconRefresh size={18} />}
-                    >
-                        <Stack gap="sm">
-                            <Text size="sm">{error}</Text>
-                            <Button
-                                size="xs"
-                                color="red"
-                                variant="light"
-                                onClick={fetchGurudwaras}
-                                w="fit-content"
-                            >
-                                Try Again
-                            </Button>
-                        </Stack>
-                    </Alert>
+                    <ErrorState
+                        title="Unable to Load Gurudwaras"
+                        message="Please check your connection and try again."
+                        onRetry={fetchGurudwaras}
+                    />
                 )}
 
                 {!loading && !error && filteredGurudwaras.length === 0 && (
-                    <Box className={classes.emptyState}>
-                        <IconBuildingMosque size={42} stroke={1.4} />
-                        <Title order={3}>No Gurudwaras Found</Title>
-                        <Text>
-                            Try changing your search or location filters.
-                        </Text>
-                        <Button
-                            variant="outline"
-                            color="orange"
-                            onClick={clearFilters}
-                        >
-                            Clear Filters
-                        </Button>
-                    </Box>
+                    <EmptyState
+                        title="No Gurudwaras Found"
+                        message="No Gurudwaras match your search. Try changing your search or filters."
+                    />
                 )}
 
                 {!loading && !error && filteredGurudwaras.length > 0 && (

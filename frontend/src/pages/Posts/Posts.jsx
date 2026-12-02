@@ -46,14 +46,17 @@ const getPostList = (response) => {
 
 const getImage = (post) => {
     return (
+        post?.featuredImage?.url ||
+        post?.featuredImage ||
         post?.coverImage?.url ||
         post?.coverImage ||
         post?.image?.url ||
         post?.imageUrl ||
+        post?.images?.[0]?.url ||
+        post?.images?.[0] ||
         ""
     );
 };
-
 const getPostId = (post) => {
     return post?._id || post?.id || post?.slug;
 };
@@ -108,7 +111,7 @@ const Posts = () => {
                 const postList = getPostList(response);
 
                 const publishedPosts = postList.filter(
-                    (post) => post.published === true
+                    (post) => post.status === "published" || post.published === true
                 );
 
                 setPosts(publishedPosts);
