@@ -1,4 +1,4 @@
-SikhDwaar – Sikh Heritage & Gurudwara Information Portal
+# SikhDwaar – Sikh Heritage & Gurudwara Information Portal #
 
 SikhDwaar is a web-based platform dedicated to preserving, organizing, and sharing information about Sikh history, Sikh Gurus, important Sikh religious places, and the rich heritage of Sikhism.
 
