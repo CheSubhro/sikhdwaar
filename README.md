@@ -1,1 +1,1 @@
-![Saved Schemes](screenshot/adminfrontend/screencapture-localhost-3000-billing-2026-09-28-15_24_24.png)
+![Saved Schemes](screenshot/adminfrontend/screencapture-localhost-5173-admins-2026-12-02-10_52_55.png)
